@@ -5,8 +5,8 @@ import StockCard from './components/StockCard'
 import OrderModal from './components/OrderModal'
 import './App.css'
 
-// Base URL for NH backend API (supports local or production environment)
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+// Base URL for NH backend API (supports live Render server or environment override)
+const API_BASE = import.meta.env.VITE_API_URL || 'https://nhims-2.onrender.com'
 
 export default function App() {
   const [items, setItems] = useState([])
