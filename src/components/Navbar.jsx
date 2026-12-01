@@ -1,4 +1,5 @@
 import React from 'react'
+import logoImg from '../Public/Logo.png'
 import './Navbar.css'
 
 export default function Navbar({ onRefresh, isRefreshing }) {
@@ -6,7 +7,11 @@ export default function Navbar({ onRefresh, isRefreshing }) {
     <header className="navbar">
       <div className="navbar-container">
         <div className="navbar-brand">
-          <div className="brand-logo">NH</div>
+          <img
+            src={logoImg}
+            alt="NH Wallpaper Logo"
+            className="brand-logo-img"
+          />
           <div className="brand-info">
             <h1 className="brand-title">NH Wallpaper</h1>
             <span className="brand-subtitle">Live Stock & Roll Status Portal</span>
