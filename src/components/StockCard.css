@@ -211,3 +211,46 @@
   transform: none;
   box-shadow: var(--shadow-sm);
 }
+
+@media (max-width: 640px) {
+  .stock-card {
+    border-radius: var(--radius-md);
+  }
+  .stock-badge {
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.22rem 0.52rem;
+    font-size: 0.64rem;
+  }
+  .card-content {
+    padding: 0.7rem;
+  }
+  .card-header {
+    margin-bottom: 0.5rem;
+  }
+  .catalogue-name {
+    font-size: 0.64rem;
+  }
+  .pattern-number {
+    font-size: 0.98rem;
+  }
+  .rolls-box {
+    padding: 0.48rem 0.6rem;
+    margin-bottom: 0.65rem;
+    border-radius: var(--radius-sm);
+  }
+  .rolls-label {
+    font-size: 0.7rem;
+  }
+  .count-number {
+    font-size: 1.05rem;
+  }
+  .count-unit {
+    font-size: 0.68rem;
+  }
+  .order-btn {
+    padding: 0.58rem 0.5rem;
+    font-size: 0.78rem;
+    border-radius: var(--radius-sm);
+  }
+}
