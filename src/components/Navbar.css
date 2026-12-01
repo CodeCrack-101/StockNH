@@ -9,7 +9,7 @@
 .navbar-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0.75rem 1.5rem;
+  padding: 0.65rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -18,38 +18,27 @@
 
 .navbar-brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.7rem;
-  min-width: 0;
-}
-
-.brand-logo-img {
-  height: 46px;
-  width: auto;
-  object-fit: contain;
-  display: block;
+  justify-content: center;
+  gap: 0.15rem;
   flex-shrink: 0;
 }
 
-.brand-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.brand-logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-title {
-  font-size: 1.12rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-main);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.brand-subtitle {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -156,26 +145,20 @@
 
 @media (max-width: 640px) {
   .navbar-container {
-    padding: 0.65rem 0.9rem;
-    gap: 0.5rem;
-  }
-  .navbar-brand {
+    padding: 0.55rem 0.95rem;
     gap: 0.5rem;
   }
   .brand-logo-img {
     height: 36px;
   }
   .brand-title {
-    font-size: 0.98rem;
-  }
-  .brand-subtitle {
-    display: none;
+    font-size: 0.65rem;
   }
   .navbar-actions {
     gap: 0.45rem;
   }
   .live-indicator {
-    padding: 0.35rem 0.62rem;
+    padding: 0.35rem 0.65rem;
     gap: 0.38rem;
   }
   .live-text {

@@ -12,10 +12,7 @@ export default function Navbar({ onRefresh, isRefreshing }) {
             alt="NH Wallpaper Logo"
             className="brand-logo-img"
           />
-          <div className="brand-info">
-            <h1 className="brand-title">NH Wallpaper</h1>
-            <span className="brand-subtitle">Live Stock & Roll Status Portal</span>
-          </div>
+          <h1 className="brand-title">NH Wallpaper</h1>
         </div>
 
         <div className="navbar-actions">
