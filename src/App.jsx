@@ -75,7 +75,7 @@ export default function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       fetchStock()
-    }, 250) // 250ms debounce for instant search feeling
+    }, 250)
     return () => clearTimeout(timer)
   }, [fetchStock])
 
@@ -91,7 +91,6 @@ export default function App() {
       <Navbar onRefresh={() => fetchStock(true)} isRefreshing={isRefreshing} />
 
       <main className="main-container">
-        {/* Search & Filter Header */}
         <SearchBar
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -102,17 +101,15 @@ export default function App() {
           onStockFilterChange={setStockFilter}
         />
 
-        {/* Results Info Bar */}
         <div className="results-summary">
           <div className="results-count">
             Found <strong>{filteredItems.length}</strong> patterns in stock catalog
           </div>
           <div className="quick-tip">
-            💡 Click any card to view details or copy order inquiry
+            Select any pattern to copy order inquiry
           </div>
         </div>
 
-        {/* Loading / Error / Empty States */}
         {loading && (
           <div className="loading-state">
             <div className="spinner"></div>
@@ -122,10 +119,9 @@ export default function App() {
 
         {error && !loading && (
           <div className="error-state">
-            <div className="error-icon">⚠️</div>
             <h3>Connection Notice</h3>
             <p>{error}</p>
-            <button className="retry-btn" onClick={() => fetchStock(true)}>
+            <button type="button" className="retry-btn" onClick={() => fetchStock(true)}>
               Retry Connection
             </button>
           </div>
@@ -133,12 +129,12 @@ export default function App() {
 
         {!loading && !error && filteredItems.length === 0 && (
           <div className="empty-state">
-            <div className="empty-icon">🔍</div>
             <h3>No Wallpapers Found</h3>
             <p>
               We couldn't find any match for "<strong>{searchQuery}</strong>". Try searching with another design code or clear filters.
             </p>
             <button
+              type="button"
               className="reset-btn"
               onClick={() => {
                 setSearchQuery('')
@@ -151,7 +147,6 @@ export default function App() {
           </div>
         )}
 
-        {/* Stock Grid */}
         {!loading && !error && filteredItems.length > 0 && (
           <div className="stock-grid">
             {filteredItems.map((item) => (
@@ -165,7 +160,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Inquiry / Order Modal (No WhatsApp number required) */}
       {orderModalItem && (
         <OrderModal
           item={orderModalItem}

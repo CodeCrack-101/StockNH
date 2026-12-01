@@ -28,9 +28,10 @@
 
 .quick-tip {
   font-size: 0.82rem;
-  background-color: var(--primary-light);
+  background-color: var(--bg-subtle);
   color: var(--primary);
-  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  padding: 0.32rem 0.75rem;
   border-radius: var(--radius-sm);
   font-weight: 600;
 }
@@ -38,7 +39,7 @@
 .stock-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
+  gap: 1.4rem;
 }
 
 /* Loading State */
@@ -48,39 +49,43 @@
   align-items: center;
   justify-content: center;
   padding: 5rem 1rem;
-  gap: 1.25rem;
+  gap: 1.15rem;
   color: var(--text-muted);
   font-weight: 500;
 }
 
 .spinner {
-  width: 44px;
-  height: 44px;
-  border: 3.5px solid var(--border);
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
   border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Error State */
 .error-state {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 3rem 1.5rem;
+  padding: 2.75rem 1.5rem;
   text-align: center;
   max-width: 450px;
   margin: 3rem auto;
   box-shadow: var(--shadow-sm);
 }
 
-.error-icon {
-  font-size: 2.5rem;
-  margin-bottom: 0.75rem;
-}
-
 .error-state h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 0.5rem;
@@ -89,16 +94,17 @@
 .error-state p {
   font-size: 0.92rem;
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
 }
 
 .retry-btn {
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   font-weight: 600;
-  padding: 0.65rem 1.5rem;
+  padding: 0.68rem 1.5rem;
   border-radius: var(--radius-md);
   font-size: 0.92rem;
+  transition: background-color 0.2s ease;
 }
 
 .retry-btn:hover {
@@ -107,23 +113,18 @@
 
 /* Empty State */
 .empty-state {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 4rem 1.5rem;
+  padding: 3.5rem 1.5rem;
   text-align: center;
-  max-width: 500px;
+  max-width: 480px;
   margin: 2rem auto;
   box-shadow: var(--shadow-sm);
 }
 
-.empty-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
 .empty-state h3 {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 0.5rem;
@@ -133,21 +134,21 @@
   font-size: 0.92rem;
   color: var(--text-muted);
   line-height: 1.5;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
 }
 
 .reset-btn {
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  border: 1px solid var(--border);
+  background-color: var(--primary);
+  color: var(--text-on-primary);
   font-weight: 600;
-  padding: 0.65rem 1.5rem;
+  padding: 0.68rem 1.5rem;
   border-radius: var(--radius-md);
   font-size: 0.92rem;
+  transition: background-color 0.2s ease;
 }
 
 .reset-btn:hover {
-  background-color: var(--border);
+  background-color: var(--primary-hover);
 }
 
 @media (max-width: 640px) {

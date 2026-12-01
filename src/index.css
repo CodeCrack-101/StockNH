@@ -1,30 +1,44 @@
 :root {
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-light: #eff6ff;
-  --bg-main: #f8fafc;
-  --bg-card: #ffffff;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
-  --border-focus: #93c5fd;
-  
-  --success: #16a34a;
-  --success-bg: #f0fdf4;
-  --warning: #d97706;
-  --warning-bg: #fffbeb;
-  --danger: #dc2626;
-  --danger-bg: #fef2f2;
-  
+  color-scheme: light;
+
+  /* Brand Palette: Olive Green & Warm Cream */
+  --primary: #5a684e;
+  --primary-hover: #4b5740;
+  --primary-active: #3f4a36;
+  --primary-light: #eef1ea;
+  --primary-border: #c5ceb9;
+
+  --bg-main: #fff9ed;
+  --bg-card: #fffdf9;
+  --bg-subtle: #f6eedc;
+
+  --text-main: #262b22;
+  --text-muted: #5e6356;
+  --text-on-primary: #fffdf9;
+
+  --border: #e5dbc7;
+  --border-input: #cfc3ab;
+  --border-focus: #5a684e;
+
+  /* Harmonized Status Tokens */
+  --success: #4a5e3f;
+  --success-bg: #edf2e8;
+  --warning: #9a631b;
+  --warning-bg: #fcf2de;
+  --danger: #a93b32;
+  --danger-bg: #fbeceb;
+
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(42, 46, 36, 0.05);
+  --shadow-md: 0 4px 12px rgba(42, 46, 36, 0.07);
+  --shadow-lg: 0 10px 24px rgba(42, 46, 36, 0.1);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -35,6 +49,8 @@ body {
   background-color: var(--bg-main);
   color: var(--text-main);
   min-height: 100vh;
+  line-height: 1.5;
+  accent-color: var(--primary);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -45,6 +61,22 @@ button {
   background: none;
 }
 
-input, select {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+input,
+select {
   font-family: inherit;
+}
+
+@media (forced-colors: active) {
+  button,
+  input,
+  select {
+    border: 1px solid ButtonText;
+  }
 }

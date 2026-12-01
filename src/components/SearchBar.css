@@ -1,5 +1,5 @@
 .search-section {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
   box-shadow: var(--shadow-sm);
@@ -14,47 +14,43 @@
   margin-bottom: 1rem;
 }
 
-.search-icon {
-  position: absolute;
-  left: 1rem;
-  color: var(--text-muted);
-  pointer-events: none;
-}
-
 .search-input {
   width: 100%;
-  padding: 0.85rem 2.75rem 0.85rem 3rem;
-  font-size: 1.05rem;
+  padding: 0.85rem 4.5rem 0.85rem 1.1rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--text-main);
   background-color: var(--bg-main);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-input);
   border-radius: var(--radius-md);
   outline: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
 }
 
 .search-input:focus {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(90, 104, 78, 0.16);
 }
 
 .clear-btn {
   position: absolute;
-  right: 0.85rem;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  padding: 0.35rem 0.5rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  right: 0.75rem;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-light);
+  transition: background-color 0.15s ease;
 }
 
 .clear-btn:hover {
-  background-color: var(--border);
-  color: var(--text-main);
+  background-color: var(--primary-border);
 }
 
 .filters-row {
@@ -62,14 +58,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 1.25rem;
-  padding-top: 0.75rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--border);
 }
 
 .filter-group {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .filter-label {
@@ -80,12 +76,12 @@
 }
 
 .filter-select {
-  padding: 0.45rem 1rem;
+  padding: 0.48rem 0.9rem;
   font-size: 0.88rem;
   font-weight: 500;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border-input);
   border-radius: var(--radius-sm);
-  background-color: #ffffff;
+  background-color: var(--bg-main);
   color: var(--text-main);
   cursor: pointer;
   outline: none;
@@ -97,19 +93,20 @@
 
 .segmented-filter {
   display: flex;
-  background-color: var(--bg-main);
+  background-color: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 2px;
+  padding: 3px;
+  gap: 2px;
 }
 
 .segment-btn {
-  padding: 0.4rem 0.85rem;
+  padding: 0.4rem 0.9rem;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-muted);
   border-radius: 4px;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .segment-btn:hover {
@@ -117,19 +114,8 @@
 }
 
 .segment-btn.active {
-  background-color: #ffffff;
-  color: var(--text-main);
-  box-shadow: var(--shadow-sm);
-}
-
-.segment-btn.in-stock.active {
-  color: var(--success);
-  font-weight: 700;
-}
-
-.segment-btn.out-of-stock.active {
-  color: var(--danger);
-  font-weight: 700;
+  background-color: var(--primary);
+  color: var(--text-on-primary);
 }
 
 @media (max-width: 640px) {
@@ -139,7 +125,7 @@
   .filters-row {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.75rem;
+    gap: 0.8rem;
   }
   .filter-group {
     justify-content: space-between;

@@ -25,12 +25,7 @@ export default function StockCard({ item, onOpenOrderModal }) {
         {!imgLoaded && !imgError && <div className="image-skeleton"></div>}
         {imgError || !item.imagePath ? (
           <div className="image-fallback">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <polyline points="21 15 16 10 5 21" />
-            </svg>
-            <span>{item.patternNumber}</span>
+            <span>#{item.patternNumber}</span>
           </div>
         ) : (
           <img
@@ -67,16 +62,12 @@ export default function StockCard({ item, onOpenOrderModal }) {
         </div>
 
         <button
+          type="button"
           className={`order-btn ${!isAvailable ? 'disabled' : ''}`}
           onClick={() => isAvailable && onOpenOrderModal(item)}
           disabled={!isAvailable}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <path d="M16 10a4 4 0 0 1-8 0" />
-          </svg>
-          <span>{isAvailable ? 'Inquire / Order' : 'Out of Stock'}</span>
+          {isAvailable ? 'Inquire / Order' : 'Out of Stock'}
         </button>
       </div>
     </div>

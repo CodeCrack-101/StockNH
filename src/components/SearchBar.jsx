@@ -13,29 +13,33 @@ export default function SearchBar({
   return (
     <div className="search-section">
       <div className="search-box">
-        <svg className="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="11" cy="11" r="8" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
         <input
           type="text"
           className="search-input"
           placeholder="Search Design / Pattern No (e.g. 101, NH-204)..."
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
+          aria-label="Search design or pattern number"
           autoFocus
         />
         {searchQuery && (
-          <button className="clear-btn" onClick={() => onSearchChange('')} title="Clear search">
-            ✕
+          <button
+            type="button"
+            className="clear-btn"
+            onClick={() => onSearchChange('')}
+          >
+            Clear
           </button>
         )}
       </div>
 
       <div className="filters-row">
         <div className="filter-group">
-          <label className="filter-label">Catalogue:</label>
+          <label className="filter-label" htmlFor="catalogue-filter">
+            Catalogue:
+          </label>
           <select
+            id="catalogue-filter"
             className="filter-select"
             value={selectedCatalogue}
             onChange={(e) => onCatalogueChange(e.target.value)}
@@ -50,22 +54,25 @@ export default function SearchBar({
         </div>
 
         <div className="filter-group">
-          <label className="filter-label">Stock Status:</label>
-          <div className="segmented-filter">
+          <span className="filter-label">Stock Status:</span>
+          <div className="segmented-filter" role="group" aria-label="Filter by stock status">
             <button
+              type="button"
               className={`segment-btn ${stockFilter === 'all' ? 'active' : ''}`}
               onClick={() => onStockFilterChange('all')}
             >
               All
             </button>
             <button
-              className={`segment-btn in-stock ${stockFilter === 'in_stock' ? 'active' : ''}`}
+              type="button"
+              className={`segment-btn ${stockFilter === 'in_stock' ? 'active' : ''}`}
               onClick={() => onStockFilterChange('in_stock')}
             >
               In Stock
             </button>
             <button
-              className={`segment-btn out-of-stock ${stockFilter === 'out_of_stock' ? 'active' : ''}`}
+              type="button"
+              className={`segment-btn ${stockFilter === 'out_of_stock' ? 'active' : ''}`}
               onClick={() => onStockFilterChange('out_of_stock')}
             >
               Out of Stock

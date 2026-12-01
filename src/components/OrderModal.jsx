@@ -14,11 +14,11 @@ export default function OrderModal({ item, onClose }) {
   const getOrderSummaryText = () => {
     return (
       `NH WALLPAPER STOCK INQUIRY\n\n` +
-      `📦 Design / Pattern: #${item.patternNumber}\n` +
-      `📖 Catalogue: ${item.catalogue?.name || 'Standard'}\n` +
-      `🔢 Required Rolls: ${rollsRequested} Rolls\n` +
-      (shopName.trim() ? `🏪 Shop Name: ${shopName.trim()}\n` : '') +
-      (remarks.trim() ? `💬 Note: ${remarks.trim()}\n` : '')
+      `Design / Pattern: #${item.patternNumber}\n` +
+      `Catalogue: ${item.catalogue?.name || 'Standard'}\n` +
+      `Required Rolls: ${rollsRequested} Rolls\n` +
+      (shopName.trim() ? `Shop Name: ${shopName.trim()}\n` : '') +
+      (remarks.trim() ? `Note: ${remarks.trim()}\n` : '')
     )
   }
 
@@ -35,13 +35,27 @@ export default function OrderModal({ item, onClose }) {
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="order-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="modal-header">
           <div>
-            <h3 className="modal-title">Order / Inquire Roll</h3>
+            <h3 id="order-modal-title" className="modal-title">
+              Order / Inquire Roll
+            </h3>
             <span className="modal-subtitle">Pattern #{item.patternNumber}</span>
           </div>
-          <button className="modal-close-btn" onClick={onClose} title="Close">✕</button>
+          <button
+            type="button"
+            className="modal-close-btn"
+            onClick={onClose}
+          >
+            Close
+          </button>
         </div>
 
         <div className="modal-body">
@@ -51,16 +65,20 @@ export default function OrderModal({ item, onClose }) {
           </div>
 
           <div className="form-group">
-            <label className="form-label">How many rolls do you need?</label>
+            <label className="form-label" htmlFor="rolls-input">
+              How many rolls do you need?
+            </label>
             <div className="stepper-box">
               <button
                 type="button"
                 className="step-btn"
+                aria-label="Decrease rolls"
                 onClick={() => setRollsRequested((prev) => Math.max(1, prev - 1))}
               >
-                −
+                -
               </button>
               <input
+                id="rolls-input"
                 type="number"
                 min="1"
                 max={maxQty}
@@ -76,6 +94,7 @@ export default function OrderModal({ item, onClose }) {
               <button
                 type="button"
                 className="step-btn"
+                aria-label="Increase rolls"
                 onClick={() => setRollsRequested((prev) => Math.min(maxQty, prev + 1))}
               >
                 +
@@ -84,8 +103,11 @@ export default function OrderModal({ item, onClose }) {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Your Shop / Party Name (Optional):</label>
+            <label className="form-label" htmlFor="shop-name-input">
+              Your Shop / Party Name (Optional):
+            </label>
             <input
+              id="shop-name-input"
               type="text"
               placeholder="e.g. Royal Decor, Mumbai"
               value={shopName}
@@ -95,8 +117,11 @@ export default function OrderModal({ item, onClose }) {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Any specific note or urgency? (Optional):</label>
+            <label className="form-label" htmlFor="remarks-input">
+              Any specific note or urgency? (Optional):
+            </label>
             <input
+              id="remarks-input"
               type="text"
               placeholder="e.g. Need dispatch today"
               value={remarks}
@@ -105,24 +130,13 @@ export default function OrderModal({ item, onClose }) {
             />
           </div>
 
-          {/* Copy Order Details Action */}
           <div className="modal-actions">
             <button
               type="button"
               className={`copy-order-btn ${copied ? 'copied' : ''}`}
               onClick={handleCopyDetails}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                {copied ? (
-                  <polyline points="20 6 9 17 4 12" />
-                ) : (
-                  <>
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </>
-                )}
-              </svg>
-              <span>{copied ? 'Details Copied!' : 'Copy Order Details'}</span>
+              {copied ? 'Details Copied' : 'Copy Order Details'}
             </button>
           </div>
         </div>

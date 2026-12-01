@@ -1,7 +1,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.6);
+  background-color: rgba(38, 43, 34, 0.55);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -11,18 +11,19 @@
 }
 
 .modal-dialog {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   max-width: 440px;
   width: 100%;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 20px 32px rgba(38, 43, 34, 0.22);
   overflow: hidden;
   animation: modal-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes modal-pop {
   from {
-    transform: scale(0.95);
+    transform: scale(0.96);
     opacity: 0;
   }
   to {
@@ -32,7 +33,8 @@
 }
 
 .modal-header {
-  padding: 1.25rem 1.5rem;
+  padding: 1.2rem 1.5rem;
+  background-color: var(--bg-main);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -40,7 +42,7 @@
 }
 
 .modal-title {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-main);
 }
@@ -52,38 +54,38 @@
 }
 
 .modal-close-btn {
-  font-size: 1.2rem;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--text-muted);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .modal-close-btn:hover {
-  background-color: var(--bg-main);
+  background-color: var(--bg-subtle);
   color: var(--text-main);
 }
 
 .modal-body {
-  padding: 1.5rem;
+  padding: 1.4rem 1.5rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .stock-info-pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: var(--success-bg);
-  color: var(--success);
-  padding: 0.65rem 1rem;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  padding: 0.68rem 1rem;
   border-radius: var(--radius-md);
   font-size: 0.9rem;
-  border: 1px solid rgba(22, 163, 74, 0.2);
+  border: 1px solid var(--primary-border);
 }
 
 .form-group {
@@ -100,26 +102,34 @@
 
 .form-input {
   width: 100%;
-  padding: 0.65rem 0.85rem;
+  padding: 0.68rem 0.85rem;
   font-size: 0.92rem;
-  border: 1.5px solid var(--border);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-input);
   border-radius: var(--radius-md);
   outline: none;
-  background-color: #ffffff;
+  background-color: var(--bg-main);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
 }
 
 .form-input:focus {
+  background-color: var(--bg-card);
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(90, 104, 78, 0.14);
 }
 
 .stepper-box {
   display: flex;
   align-items: center;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-input);
   border-radius: var(--radius-md);
   overflow: hidden;
   max-width: 160px;
+  background-color: var(--bg-card);
 }
 
 .step-btn {
@@ -128,10 +138,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  background-color: var(--bg-main);
+  background-color: var(--bg-subtle);
   color: var(--text-main);
+  transition: background-color 0.15s ease;
 }
 
 .step-btn:hover {
@@ -141,10 +152,11 @@
 .stepper-input {
   flex: 1;
   text-align: center;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   border: none;
   outline: none;
+  background-color: var(--bg-card);
   color: var(--text-main);
   -moz-appearance: textfield;
 }
@@ -159,22 +171,20 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 0.35rem;
 }
 
 .copy-order-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
   padding: 0.85rem 1.25rem;
   border-radius: var(--radius-md);
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   font-weight: 700;
   font-size: 0.95rem;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .copy-order-btn:hover {
@@ -183,6 +193,5 @@
 }
 
 .copy-order-btn.copied {
-  background-color: var(--success);
-  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+  background-color: var(--primary-active);
 }

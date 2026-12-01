@@ -1,24 +1,25 @@
 .stock-card {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .stock-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-lg);
+  border-color: var(--border-input);
 }
 
 .card-image-wrapper {
   position: relative;
   width: 100%;
-  padding-top: 100%; /* 1:1 Aspect Ratio */
-  background-color: #f1f5f9;
+  padding-top: 100%;
+  background-color: var(--bg-subtle);
   overflow: hidden;
 }
 
@@ -43,14 +44,18 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background: linear-gradient(90deg, #f6eedc 25%, #ede3cd 50%, #f6eedc 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .image-fallback {
@@ -60,45 +65,44 @@
   width: 100%;
   height: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  color: #94a3b8;
-  font-weight: 600;
-  background-color: #f8fafc;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background-color: var(--bg-subtle);
 }
 
 .stock-badge {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  padding: 0.35rem 0.75rem;
+  padding: 0.32rem 0.72rem;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 6px rgba(38, 43, 34, 0.14);
 }
 
 .badge-success {
-  background-color: rgba(22, 163, 74, 0.9);
-  color: #ffffff;
+  background-color: var(--primary);
+  color: var(--text-on-primary);
 }
 
 .badge-warning {
-  background-color: rgba(217, 119, 6, 0.9);
+  background-color: var(--warning);
   color: #ffffff;
 }
 
 .badge-danger {
-  background-color: rgba(220, 38, 38, 0.9);
+  background-color: var(--danger);
   color: #ffffff;
 }
 
 .card-content {
-  padding: 1.15rem;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -110,15 +114,15 @@
 }
 
 .catalogue-name {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .pattern-number {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   font-weight: 800;
   color: var(--text-main);
   margin-top: 0.15rem;
@@ -128,15 +132,15 @@
   background-color: var(--bg-main);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
+  padding: 0.7rem 0.95rem;
+  margin-bottom: 0.95rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
 .rolls-label {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -148,12 +152,12 @@
 }
 
 .count-number {
-  font-size: 1.4rem;
+  font-size: 1.38rem;
   font-weight: 800;
 }
 
 .text-success {
-  color: var(--success);
+  color: var(--primary);
 }
 
 .text-danger {
@@ -161,7 +165,7 @@
 }
 
 .count-unit {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -171,35 +175,39 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
+  padding: 0.76rem 1rem;
   border-radius: var(--radius-md);
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--text-on-primary);
   font-weight: 700;
-  font-size: 0.92rem;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .order-btn:hover:not(:disabled) {
   background-color: var(--primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.order-btn:active:not(:disabled) {
+  background-color: var(--primary-active);
+  transform: translateY(0);
 }
 
 .order-btn:disabled,
 .order-btn.disabled {
-  background-color: #e2e8f0;
-  color: #94a3b8;
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
   cursor: not-allowed;
-  box-shadow: none;
 }
 
 .card-out-of-stock {
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 .card-out-of-stock:hover {
   transform: none;
+  box-shadow: var(--shadow-sm);
 }
