@@ -19,7 +19,8 @@ export default function Navbar({ onRefresh, isRefreshing }) {
         </div>
 
         <div className="navbar-actions">
-          <div className="live-indicator">
+          <div className="live-indicator" title="Live inventory connected">
+            <span className="live-dot" aria-hidden="true"></span>
             <span className="live-text">Live Sync</span>
           </div>
 
