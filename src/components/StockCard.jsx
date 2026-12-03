@@ -22,7 +22,9 @@ export default function StockCard({ item, onOpenOrderModal }) {
   return (
     <div className={`stock-card ${!isAvailable ? 'card-out-of-stock' : ''}`}>
       <div className="card-image-wrapper">
-        {!imgLoaded && !imgError && <div className="image-skeleton"></div>}
+        {!imgLoaded && !imgError && item.imagePath && (
+          <div className="image-skeleton" aria-hidden="true"></div>
+        )}
         {imgError || !item.imagePath ? (
           <div className="image-fallback">
             <span>#{item.patternNumber}</span>

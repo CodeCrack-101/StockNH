@@ -64,38 +64,33 @@
 }
 
 .load-more-btn:disabled {
-  opacity: 0.7;
+  opacity: 0.85;
   cursor: wait;
 }
 
-/* Loading State */
-.loading-state {
-  display: flex;
-  flex-direction: column;
+.load-more-loading {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5rem 1rem;
-  gap: 1.15rem;
-  color: var(--text-muted);
-  font-weight: 500;
+  gap: 0.5rem;
 }
 
-.spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--border);
-  border-top-color: var(--primary);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+/* Loading State with Lottie & Skeleton Grid */
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.lottie-banner {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
 }
 
 /* Error State */

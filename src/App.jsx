@@ -1,13 +1,17 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
 import Navbar from './components/Navbar'
 import SearchBar from './components/SearchBar'
 import StockCard from './components/StockCard'
+import StockCardSkeleton from './components/StockCardSkeleton'
+import LottieLoader from './components/LottieLoader'
 import OrderModal from './components/OrderModal'
 import './App.css'
 
 // Base URL for NH backend API (supports live Render server or environment override)
 const API_BASE = import.meta.env.VITE_API_URL || 'https://nhims-2.onrender.com'
 const PAGE_SIZE = 48
+const INITIAL_SKELETON_COUNT = 8
+const LOAD_MORE_SKELETON_COUNT = 4
 
 export default function App() {
   const [items, setItems] = useState([])
@@ -29,6 +33,7 @@ export default function App() {
   // Modal State
   const [orderModalItem, setOrderModalItem] = useState(null)
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const abortControllerRef = useRef(null)
 
   // Fetch Catalogues list once
   useEffect(() => {
@@ -46,13 +51,26 @@ export default function App() {
     fetchCatalogues()
   }, [])
 
-  // Fetch Stock (supports initial load, refresh, and Load More pagination)
+  // Fetch Stock (supports initial load, filter/search reload, refresh, and Load More pagination)
   const fetchStock = useCallback(
     async ({ targetPage = 1, append = false, showRefreshIndicator = false } = {}) => {
+      if (!append && abortControllerRef.current) {
+        abortControllerRef.current.abort()
+      }
+
+      const controller = new AbortController()
+      if (!append) {
+        abortControllerRef.current = controller
+      }
+
       if (showRefreshIndicator) setIsRefreshing(true)
       if (append) {
         setLoadingMore(true)
+      } else {
+        setLoading(true)
       }
+
+      let aborted = false
 
       try {
         setError(null)
@@ -63,7 +81,9 @@ export default function App() {
         params.append('page', String(targetPage))
         params.append('limit', String(PAGE_SIZE))
 
-        const res = await fetch(`${API_BASE}/api/public/stock/search?${params.toString()}`)
+        const res = await fetch(`${API_BASE}/api/public/stock/search?${params.toString()}`, {
+          signal: controller.signal,
+        })
         if (!res.ok) throw new Error('Unable to connect to live stock database.')
 
         const data = await res.json()
@@ -88,13 +108,22 @@ export default function App() {
           throw new Error(data.message || 'Error fetching stock')
         }
       } catch (err) {
+        if (err.name === 'AbortError') {
+          aborted = true
+          return
+        }
         console.error('Error fetching stock:', err)
         setError(err.message || 'Could not fetch live stock.')
       } finally {
-        setLoading(false)
-        setLoadingMore(false)
-        if (showRefreshIndicator) {
-          setTimeout(() => setIsRefreshing(false), 500)
+        if (!aborted) {
+          if (append) {
+            setLoadingMore(false)
+          } else {
+            setLoading(false)
+          }
+          if (showRefreshIndicator) {
+            setTimeout(() => setIsRefreshing(false), 500)
+          }
         }
       }
     },
@@ -105,7 +134,12 @@ export default function App() {
     const timer = setTimeout(() => {
       fetchStock({ targetPage: 1, append: false })
     }, 250)
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort()
+      }
+    }
   }, [fetchStock])
 
   // Client-side guard in case backend hasn't finished redeploying stockStatus filter
@@ -138,7 +172,9 @@ export default function App() {
 
         <div className="results-summary">
           <div className="results-count">
-            {totalCount > visibleItems.length ? (
+            {loading ? (
+              <span>Syncing live wallpaper rolls...</span>
+            ) : totalCount > visibleItems.length ? (
               <>
                 Showing <strong>{visibleItems.length}</strong> of <strong>{totalCount}</strong> patterns in stock catalog
               </>
@@ -154,9 +190,20 @@ export default function App() {
         </div>
 
         {loading && (
-          <div className="loading-state">
-            <div className="spinner"></div>
-            <p>Syncing latest roll counts from live inventory...</p>
+          <div className="loading-wrapper">
+            <div className="lottie-banner">
+              <LottieLoader
+                size={46}
+                label="Syncing latest roll counts from live inventory..."
+                inline
+              />
+            </div>
+
+            <div className="stock-grid" aria-busy="true">
+              {Array.from({ length: INITIAL_SKELETON_COUNT }).map((_, index) => (
+                <StockCardSkeleton key={`skeleton-${index}`} index={index} />
+              ))}
+            </div>
           </div>
         )}
 
@@ -196,7 +243,7 @@ export default function App() {
 
         {!loading && !error && visibleItems.length > 0 && (
           <>
-            <div className="stock-grid">
+            <div className="stock-grid" aria-busy={loadingMore || undefined}>
               {visibleItems.map((item) => (
                 <StockCard
                   key={item.id}
@@ -204,6 +251,11 @@ export default function App() {
                   onOpenOrderModal={(target) => setOrderModalItem(target)}
                 />
               ))}
+
+              {loadingMore &&
+                Array.from({ length: LOAD_MORE_SKELETON_COUNT }).map((_, index) => (
+                  <StockCardSkeleton key={`more-skeleton-${index}`} index={index} />
+                ))}
             </div>
 
             {hasMore && (
@@ -212,11 +264,17 @@ export default function App() {
                   type="button"
                   className="load-more-btn"
                   disabled={loadingMore}
+                  aria-busy={loadingMore || undefined}
                   onClick={() => fetchStock({ targetPage: page + 1, append: true })}
                 >
-                  {loadingMore
-                    ? 'Loading more patterns...'
-                    : `Load More Patterns (${remainingCount} remaining)`}
+                  {loadingMore ? (
+                    <span className="load-more-loading">
+                      <LottieLoader size={22} inline decorative />
+                      <span>Loading more patterns...</span>
+                    </span>
+                  ) : (
+                    `Load More Patterns (${remainingCount} remaining)`
+                  )}
                 </button>
               </div>
             )}
