@@ -190,13 +190,12 @@ export default function App() {
         </div>
 
         {loading && (
-          <div className="loading-wrapper">
-            <div className="lottie-banner">
-              <LottieLoader
-                size={46}
-                label="Syncing latest roll counts from live inventory..."
-                inline
-              />
+          <>
+            <div className="lottie-screen-overlay" role="status" aria-live="polite">
+              <LottieLoader size={120} decorative />
+              <span className="sr-only">
+                Syncing latest roll counts from live inventory...
+              </span>
             </div>
 
             <div className="stock-grid" aria-busy="true">
@@ -204,7 +203,7 @@ export default function App() {
                 <StockCardSkeleton key={`skeleton-${index}`} index={index} />
               ))}
             </div>
-          </div>
+          </>
         )}
 
         {error && !loading && (

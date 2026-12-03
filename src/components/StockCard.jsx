@@ -1,9 +1,19 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import './StockCard.css'
 
 export default function StockCard({ item, onOpenOrderModal }) {
   const [imgLoaded, setImgLoaded] = useState(false)
   const [imgError, setImgError] = useState(false)
+  const imgRef = useRef(null)
+
+  useEffect(() => {
+    setImgError(false)
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImgLoaded(true)
+    } else {
+      setImgLoaded(false)
+    }
+  }, [item.imagePath])
 
   const qty = item.quantity || 0
   const isAvailable = qty > 0
@@ -31,6 +41,7 @@ export default function StockCard({ item, onOpenOrderModal }) {
           </div>
         ) : (
           <img
+            ref={imgRef}
             src={item.imagePath}
             alt={`Design ${item.patternNumber}`}
             className={`card-image ${imgLoaded ? 'loaded' : ''}`}

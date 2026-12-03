@@ -18,7 +18,7 @@
 .card-image-wrapper {
   position: relative;
   width: 100%;
-  padding-top: 100%;
+  aspect-ratio: 1 / 1;
   background-color: var(--bg-subtle);
   overflow: hidden;
 }
@@ -40,20 +40,17 @@
 
 .image-skeleton {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background: linear-gradient(
     90deg,
-    #f5ecda 25%,
-    #eadec6 40%,
+    #efe3cc 20%,
+    #e2d2b5 40%,
     #fbf5e8 55%,
-    #eadec6 70%,
-    #f5ecda 85%
+    #e2d2b5 70%,
+    #efe3cc 85%
   );
   background-size: 200% 100%;
-  animation: shimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: shimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes shimmer {
